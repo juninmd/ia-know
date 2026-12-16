@@ -21,6 +21,6 @@
   "author": "juninmd",
   "license": "MIT",
   "devDependencies": {
-    "vitepress": "^1.1.4"
+    "vitepress": "^1.6.4"
   }
 }
