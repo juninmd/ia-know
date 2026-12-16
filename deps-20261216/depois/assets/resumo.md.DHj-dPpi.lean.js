@@ -1,0 +1,1 @@
+import{_ as a,o,c as t,a2 as i}from"./chunks/framework.CiLvvIon.js";const m=JSON.parse('{"title":"Resumo Executivo","description":"","frontmatter":{},"headers":[],"relativePath":"resumo.md","filePath":"resumo.md"}'),r={name:"resumo.md"};function s(l,e,n,d,u,c){return o(),t("div",null,[...e[0]||(e[0]=[i("",79)])])}const p=a(r,[["render",s]]);export{m as __pageData,p as default};
