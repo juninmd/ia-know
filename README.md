@@ -5,7 +5,7 @@
 # IA Know 🤖
 
 **Base de conhecimento completa sobre IA, LLM, Agentes e ferramentas de desenvolvimento com Inteligência Artificial.**<br/>
-Site estático em VitePress, em português, com glossário e 5 seções de conteúdo.
+Site estático em VitePress, em português, com glossário, catálogo de papers e 5 seções de conteúdo.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Documentation](https://img.shields.io/badge/docs-vitepress-green.svg)](https://vitepress.dev/)
@@ -45,17 +45,31 @@ Site estático em VitePress, em português, com glossário e 5 seções de conte
 A documentação completa está disponível em formato VitePress:
 
 ```bash
-# Instalar dependências
-npm install
+# Instalar dependências (reprodutível pelo package-lock.json)
+npm ci
 
 # Rodar localmente
 npm run docs:dev
 
-# Build para produção
+# Build para produção (gera docs/.vitepress/dist)
 npm run docs:build
+
+# Servir o build de produção localmente
+npm run docs:preview
 ```
 
 Acesse: `http://localhost:5173`
+
+### Docker
+
+A imagem de produção compila o site em Node 22 e serve os arquivos estáticos com nginx como usuário não-root:
+
+```bash
+docker build -t ia-know .
+docker run --rm -p 8080:80 ia-know
+```
+
+Acesse: `http://localhost:8080`
 
 ### Documentação
 
@@ -253,11 +267,16 @@ ia-know/
 │       ├── prompt-engineering.md
 │       ├── seguranca.md
 │       └── etica.md
-├── .github/                   # Workflows e recursos do repositório
+│   └── public/                # Favicon e assets estáticos
+├── docker/
+│   └── nginx.conf             # Cache, gzip e 404 real para rotas desconhecidas
+├── .github/                   # Workflows, template de PR e assets do README
 ├── AGENTS.md                  # Convenções para agentes de IA
 ├── SECURITY.md                # Política de segurança e reporte de vulnerabilidades
+├── Dockerfile                 # Build VitePress + runtime nginx non-root
 ├── package.json
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -289,8 +308,8 @@ ia-know/
 ## ⚠️ Limitações conhecidas
 
 - A seção **Novidades (2024-2026)** cita versões como GPT-4 Turbo, Claude 3.5 Sonnet e Gemini 1.5, que podem já ter sido substituídas; não há verificação automática de versões.
-- Nenhuma URL pública do site é referenciada aqui: o site é gerado e servido localmente com `npm run docs:build` e `npm run docs:preview`.
-- O workflow `Deploy` (`.github/workflows/deploy.yml`) chama um build de imagem Docker, mas não há `Dockerfile` versionado neste repositório; a publicação não foi verificada.
+- O site é gerado e servido localmente com `npm run docs:build`/`npm run docs:preview` ou pela imagem Docker; nenhuma URL pública do site é referenciada aqui.
+- O workflow `Deploy` (`.github/workflows/deploy.yml`) compila o `Dockerfile` e publica a imagem no GHCR a cada push em `main`/`master`; o endereço público de disponibilização não é verificado por este repositório.
 
 ## 📄 Licença
 
@@ -308,6 +327,6 @@ Se este repositório foi útil para você, considere dar uma ⭐!
 
 ---
 
-**Última atualização**: Maio 2026
+**Última atualização**: Dezembro 2026
 
 **Status**: 🟢 Ativo e em constante evolução
